@@ -62,6 +62,8 @@ module "eks" {
   enable_cluster_creator_admin_permissions = true
   authentication_mode                      = "API"
 
+  enable_irsa = true
+
   cluster_addons = {
     coredns = {
       most_recent = true

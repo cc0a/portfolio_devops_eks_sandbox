@@ -1,0 +1,9 @@
+{
+  "type": "created_resource",
+  "scenario": 11,
+  "context": "arn:aws:eks:us-east-1:795734304267:cluster/cloud-incident-manager-eks",
+  "namespace": "cloud-incident-manager",
+  "kind": "pvc",
+  "name": "pvc-breakfix-test-2026",
+  "created_at": "2026-12-05T23:11:54.571162+00:00"
+}

@@ -1,0 +1,175 @@
+{
+  "type": "kubernetes",
+  "scenario": 11,
+  "kind": "deployment",
+  "context": "arn:aws:eks:us-east-1:795734304267:cluster/cloud-incident-manager-eks",
+  "namespace": "cloud-incident-manager",
+  "name": "postgres",
+  "uid": "cd77c77a-7ceb-4ea7-a942-296bdab4fbab",
+  "original": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "annotations": {
+        "deployment.kubernetes.io/revision": "3",
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app\":\"postgres\"},\"name\":\"postgres\",\"namespace\":\"cloud-incident-manager\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"postgres\"}},\"template\":{\"metadata\":{\"labels\":{\"app\":\"postgres\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"POSTGRES_USER\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_USER\",\"name\":\"postgres-credentials\"}}},{\"name\":\"POSTGRES_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_PASSWORD\",\"name\":\"postgres-credentials\"}}},{\"name\":\"POSTGRES_DB\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"POSTGRES_DB\",\"name\":\"postgres-credentials\"}}},{\"name\":\"PGDATA\",\"value\":\"/var/lib/postgresql/data/pgdata\"}],\"image\":\"postgres:16\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"postgres\",\"ports\":[{\"containerPort\":5432,\"name\":\"postgres\",\"protocol\":\"TCP\"}],\"readinessProbe\":{\"exec\":{\"command\":[\"pg_isready\",\"-U\",\"incidentuser\",\"-d\",\"incidentdb\"]},\"failureThreshold\":6,\"initialDelaySeconds\":10,\"periodSeconds\":5,\"timeoutSeconds\":3},\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"256Mi\"}},\"volumeMounts\":[{\"mountPath\":\"/var/lib/postgresql/data\",\"name\":\"postgres-data\"}]}],\"volumes\":[{\"name\":\"postgres-data\",\"persistentVolumeClaim\":{\"claimName\":\"postgres-pvc\"}}]}}}}\n"
+      },
+      "creationTimestamp": "2026-12-05T22:58:56Z",
+      "generation": 3,
+      "labels": {
+        "app": "postgres"
+      },
+      "name": "postgres",
+      "namespace": "cloud-incident-manager",
+      "resourceVersion": "16504",
+      "uid": "cd77c77a-7ceb-4ea7-a942-296bdab4fbab"
+    },
+    "spec": {
+      "progressDeadlineSeconds": 600,
+      "replicas": 1,
+      "revisionHistoryLimit": 10,
+      "selector": {
+        "matchLabels": {
+          "app": "postgres"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": "25%",
+          "maxUnavailable": "25%"
+        },
+        "type": "RollingUpdate"
+      },
+      "template": {
+        "metadata": {
+          "labels": {
+            "app": "postgres"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "POSTGRES_USER",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "POSTGRES_USER",
+                      "name": "postgres-credentials"
+                    }
+                  }
+                },
+                {
+                  "name": "POSTGRES_PASSWORD",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "POSTGRES_PASSWORD",
+                      "name": "postgres-credentials"
+                    }
+                  }
+                },
+                {
+                  "name": "POSTGRES_DB",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "POSTGRES_DB",
+                      "name": "postgres-credentials"
+                    }
+                  }
+                },
+                {
+                  "name": "PGDATA",
+                  "value": "/var/lib/postgresql/data/pgdata"
+                }
+              ],
+              "image": "postgres:16",
+              "imagePullPolicy": "IfNotPresent",
+              "name": "postgres",
+              "ports": [
+                {
+                  "containerPort": 5432,
+                  "name": "postgres",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "exec": {
+                  "command": [
+                    "pg_isready",
+                    "-U",
+                    "incidentuser",
+                    "-d",
+                    "incidentdb"
+                  ]
+                },
+                "failureThreshold": 6,
+                "initialDelaySeconds": 10,
+                "periodSeconds": 5,
+                "successThreshold": 1,
+                "timeoutSeconds": 3
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "500m",
+                  "memory": "512Mi"
+                },
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "256Mi"
+                }
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/var/lib/postgresql/data",
+                  "name": "postgres-data"
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {},
+          "terminationGracePeriodSeconds": 30,
+          "volumes": [
+            {
+              "name": "postgres-data",
+              "persistentVolumeClaim": {
+                "claimName": "postgres-pvc"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "availableReplicas": 1,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-12-05T22:59:21Z",
+          "lastUpdateTime": "2026-12-05T22:59:21Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        },
+        {
+          "lastTransitionTime": "2026-12-05T22:58:56Z",
+          "lastUpdateTime": "2026-12-05T23:41:09Z",
+          "message": "ReplicaSet \"postgres-7466cdfd5b\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        }
+      ],
+      "observedGeneration": 3,
+      "readyReplicas": 1,
+      "replicas": 1,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 1
+    }
+  },
+  "created_at": "2026-12-05T23:40:33.507545+00:00"
+}

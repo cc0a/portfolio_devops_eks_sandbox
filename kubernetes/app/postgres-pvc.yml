@@ -1,0 +1,18 @@
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: cloud-incident-manager
+  labels:
+    app: postgres
+
+spec:
+  accessModes:
+    - ReadWriteOnce
+
+  storageClassName: gp3-csi
+
+  resources:
+    requests:
+      storage: 5Gi

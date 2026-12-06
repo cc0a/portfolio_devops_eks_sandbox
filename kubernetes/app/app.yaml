@@ -1,53 +1,100 @@
+
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: cloud-incident-manager
   namespace: cloud-incident-manager
+  labels:
+    app: cloud-incident-manager
+
 spec:
   replicas: 1
+
   selector:
     matchLabels:
       app: cloud-incident-manager
+
   template:
     metadata:
       labels:
         app: cloud-incident-manager
+
     spec:
       containers:
         - name: app
           image: 795734304267.dkr.ecr.us-east-1.amazonaws.com/cloud-incident-manager:v1.0.0
           imagePullPolicy: IfNotPresent
+
           ports:
-            - containerPort: 8000
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+
           env:
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
                   name: postgres-credentials
                   key: POSTGRES_USER
+
             - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: postgres-credentials
                   key: POSTGRES_PASSWORD
+
             - name: POSTGRES_DB
               valueFrom:
                 secretKeyRef:
                   name: postgres-credentials
                   key: POSTGRES_DB
+
             - name: DATABASE_URL
               value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres:5432/$(POSTGRES_DB)"
+
+          # The application is considered ready only when its database works.
+          readinessProbe:
+            httpGet:
+              path: /api/health/database
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+
+          # The liveness probe checks that the application process responds.
+          livenessProbe:
+            httpGet:
+              path: /api/health/
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
 ---
 apiVersion: v1
 kind: Service
 metadata:
   name: cloud-incident-manager
   namespace: cloud-incident-manager
+
 spec:
   type: ClusterIP
+
   selector:
     app: cloud-incident-manager
+
   ports:
     - name: http
       port: 8000
       targetPort: 8000
+      protocol: TCP

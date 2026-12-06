@@ -1,0 +1,24 @@
+
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3-csi
+  annotations:
+    # Make gp3 the default StorageClass for claims that omit one.
+    storageclass.kubernetes.io/is-default-class: "false"
+
+provisioner: ebs.csi.aws.com
+
+parameters:
+  type: gp3
+  fsType: ext4
+
+# Wait until a pod uses the PVC before provisioning the volume.
+# This allows EBS to be created in the correct Availability Zone.
+volumeBindingMode: Immediate
+
+# Delete the backing EBS volume when its PVC is deleted.
+# Keep this in mind when cleaning up the lab.
+reclaimPolicy: Delete
+
+allowVolumeExpansion: true
